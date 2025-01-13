@@ -12,7 +12,7 @@ if (isset($_GET["logout"])) {
     header("Location: index.php");
 }
 
-if (!preg_match('/\index.php$/i', $_SERVER['REQUEST_URI'])) {
+if (!preg_match('#.*index\.php(\?.*)?$#', $_SERVER['REQUEST_URI'])) {
     if (!(isset($_SESSION["utilisateur"]))) {
         header("Location: index.php");
     }

@@ -2,7 +2,7 @@
 # Application THOLDI
 
 ## Application de gestion des réservations
-v0.4.0
+v0.4.1
 
 Authentification / Déconnection OK
 Effectuer une reservation OK
