@@ -167,7 +167,9 @@ function obtenirCollectionDeReservationsPourUnClient($codeUtilisateur) {
 function obtenirDetailDeUneReservationPourUnClient($codeUtilisateur, $codeReservation) {
 
     $pdo = gestionnaireDeConnexion();
-    $requeteSql = "select reservation.*, typeContainer.*, reserver.*, 
+    $requeteSql = "select round ((typeContainer.longueurEnMillimetre/1000) * 
+        (typeContainer.largeurEnMillimetre/1000) * (typeContainer.hauteurEnMillimetre/1000),2) * qteReserver as volume,
+        reservation.*, typeContainer.*, reserver.*, 
         v1.nomVille as nomVilleMiseDispo, v2.nomVille as nomVilleRendre,
         qteReserver * tarifJour as montantLigneDeReservation,
         datediff(reservation.dateFinReservation,reservation.dateDebutReservation) nombreDeJourDeLocation
@@ -334,6 +336,31 @@ function rechercheReservationSelonCritere($codeUtilisateur, Array $criteres) {
     return $reservationSelonCriteres;
 }
 
+
+
+function rechercheContainerEnFonctionDeSesDetails( Array $data) {
+
+$pdo = gestionnaireDeConnexion();
+
+$requeteSql = "SELECT * FROM typeContainer WHERE 1 ";
+
+if (isset($data["libelleTypeContainer"])) {
+    $requeteSql .= " and libelleTypeContainer like '".$data["libelleTypeContainer"]."'";
+}
+if (isset($data["masseEnTonne"])) {
+    $requeteSql .= " and masseEnTonne like '".$data["masseEnTonne"]."'";
+}
+if (isset($data["volumeEnMetreCube"])) {
+    $requeteSql .= " and volumeEnMetreCube like '".$data["volumeEnMetreCube"]."'";
+}
+if (isset($data["tarifJour"])) {
+    $requeteSql .= " and tarifJour like '".$data["tarifJour"]."'";
+}
+
+$pdoStatement = $pdo->query($requeteSql);
+
+return $pdoStatement->fetchAll();
+}
 /**
  * formate une chaine de caractères représentant les critères SQL à intégrer à une requête
  * 
@@ -347,3 +374,67 @@ function miseEnFormeCriterePourSQL(Array $criteres) {
     }
     return substr($criteresSql, 0, strlen($criteresSql) - 3);
 }
+
+function listeContainer() {
+    $pdo = gestionnaireDeConnexion();
+    $requeteSQL = "select * from typeContainer order by codeTypeContainer";
+    $pdoStatement = $pdo->query($requeteSQL);
+    $lesContainer = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+    return $lesContainer;
+}
+
+function getCurrentDate() {
+    return date('Y-m-d');
+}
+
+function remove_javascript($data) {
+
+$data = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $data);
+
+return $data;
+}
+
+function obtenirNombreDeReservation($codeUtilisateur) {
+
+    $pdo = gestionnaireDeConnexion();
+    $requeteSql = "SELECT count(codeReservation)as nbReservation from reservation Where codeUtilisateur = :codeUtilisateur";
+    $pdoStatement = $pdo->prepare($requeteSql);
+    $pdoStatement->bindValue(":codeUtilisateur", $codeUtilisateur);
+    $pdoStatement->execute();
+    $nombreDeReservations = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+    $pdoStatement->closeCursor();
+    return $nombreDeReservations;
+}
+
+function obtenirNombreDeReservationEnCours($codeUtilisateur) {
+
+    $pdo = gestionnaireDeConnexion();
+    $requeteSql = "SELECT count(codeReservation)as nbReservationEnCours FROM reservation WHERE etat = 'Demande de réservation' and codeUtilisateur = :codeUtilisateur";
+    $pdoStatement = $pdo->prepare($requeteSql);
+    $pdoStatement->bindValue(":codeUtilisateur", $codeUtilisateur);
+    $pdoStatement->execute();
+    $nombreDeReservationsEnCours = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+    $pdoStatement->closeCursor();
+    return $nombreDeReservationsEnCours;
+}
+
+function obtenirNombreDeReservationValidées($codeUtilisateur) {
+
+    $pdo = gestionnaireDeConnexion();
+    $requeteSql = "SELECT count(codeReservation)as nbReservationValidées FROM reservation WHERE etat = 'Demande de réservation validée'and codeUtilisateur = :codeUtilisateur";
+    $pdoStatement = $pdo->prepare($requeteSql);
+    $pdoStatement->bindValue(":codeUtilisateur", $codeUtilisateur);
+    $pdoStatement->execute();
+    $nombreDeReservationsValidées = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+    $pdoStatement->closeCursor();
+    return $nombreDeReservationsValidées;
+}
+
+function listePays() {
+    $pdo = gestionnaireDeConnexion();
+    $requeteSQL = "select * from pays";
+    $pdoStatement = $pdo->query($requeteSQL);
+    $collectionDePays = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+    return $collectionDePays;
+}
+

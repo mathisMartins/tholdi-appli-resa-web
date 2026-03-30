@@ -45,5 +45,11 @@
     </div>
 </div>
 
+<div class="mt-1 text-center">
+    <img src="img/trait-separation.png" height="20px" width="100%" class="" alt="alt"/>
+</div>
+
+
+
 <?php include_once '_fin.inc.php'; ?>
 

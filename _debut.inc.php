@@ -39,7 +39,8 @@ if (!preg_match('#.*index\.php(\?.*)?$#', $_SERVER['REQUEST_URI'])) {
         <!-- Custom styles for App -->
         <link href="css/style.css" rel="stylesheet">
 
-
+        <script src="javascript/fonctions.js" rel="javascript">
+        </script>
        
 
     </head>
@@ -78,6 +79,21 @@ if (!preg_match('#.*index\.php(\?.*)?$#', $_SERVER['REQUEST_URI'])) {
             <div class="px-3 py-2 bg-white text-black  ">
 
                 <div class="container">
+                    <div class="container text-center">
+                        <div class="row">
+                            <div class="col h-25">
+                                <div style="text-align:left;padding:1em 0;"><h5><a style="text-decoration:none;" href="https://www.zeitverschiebung.net/fr/city/2988507"><span style="color:gray;">Heure actuelle</span><br />Paris, France</a></h5> <iframe src="https://www.zeitverschiebung.net/clock-widget-iframe-v2?language=fr&size=small&timezone=Europe%2FParis" width="40%" height="100" frameborder="0" seamless></iframe> </div>
+                            </div>
+                            <div class="col">
+                                <div style="text-align:center;padding:1em 0;"> <h5><a style="text-decoration:none;" href="https://www.zeitverschiebung.net/fr/city/4164138"><span style="color:gray;">Heure actuelle</span><br />Miami, États-Unis (USA)</a></h5> <iframe src="https://www.zeitverschiebung.net/clock-widget-iframe-v2?language=fr&size=small&timezone=America%2FNew_York" width="50%" height="100" frameborder="0" seamless></iframe> </div>
+                            </div>
+                            <div class="col">
+                                <div style="text-align:right;padding:1em 0;"> <h5><a style="text-decoration:none;" href="https://www.zeitverschiebung.net/fr/city/1850147"><span style="color:gray;">Heure actuelle</span><br />Tokyo, Japon</a></h5> <iframe src="https://www.zeitverschiebung.net/clock-widget-iframe-v2?language=fr&size=small&timezone=Asia%2FTokyo" width=40%" height="100" frameborder="0" seamless></iframe> </div>
+                            </div>
+                        </div>
+                    </div>
+                        
+                        <div class="container">
                     <div class="d-flex  flex-wrap align-items-center justify-content-center justify-content-lg-start">
                         <a href="index.php" class="d-flex align-items-center my-2 my-lg-0 me-lg-auto text-white text-decoration-none">
                             <!--<svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap"><use xlink:href="#bootstrap"></use></svg>-->
@@ -94,7 +110,7 @@ if (!preg_match('#.*index\.php(\?.*)?$#', $_SERVER['REQUEST_URI'])) {
                                     </a>
                                 </li>    
                                 <li>
-                                    <a href="#" style="background-color:   #dec359 " class="nav-link text-black  fw-bold  m-1 rounded">
+                                    <a href="tableauDeBord.php" style="background-color:   #dec359 " class="nav-link text-black  fw-bold  m-1 rounded">
                                         <svg class="bi d-block mx-auto mb-1" width="24" height="24"><use xlink:href="#speedometer2"></use></svg>
                                         Tableau de bord
                                     </a>
@@ -112,7 +128,7 @@ if (!preg_match('#.*index\.php(\?.*)?$#', $_SERVER['REQUEST_URI'])) {
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" style="background-color:   #dec359 " class="nav-link text-black  fw-bold  rounded m-1">
+                                    <a href="consultationInformationsPersonelle.php" style="background-color:   #dec359 " class="nav-link text-black  fw-bold  rounded m-1">
                                         <svg class="bi d-block mx-auto mb-1" width="24" height="24"><use xlink:href="#people-circle"></use></svg>
                                         Mon espace personnel : 
                                         <?php echo $_SESSION["utilisateur"]["contact"]; ?>                                        

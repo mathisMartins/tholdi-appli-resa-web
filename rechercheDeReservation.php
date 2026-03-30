@@ -58,6 +58,39 @@ include_once '_debut.inc.php';
                     <input type="date" class="w-100"  disabled  id="dateReservation" name="dateReservation" >
                 </div>
             </div>
+            
+            <div class="row mt-2">
+                <div class="col-5">
+                    <input type="checkbox" name="_codeVilleMiseDispo " id="_codeVilleMiseDispo " data-cible="codeVilleMiseDispo"  >
+                        <label for="codeVilleMiseDispo ">inclure un port de mise à disposition </label>
+                        <select class="form-control" id="codeVilleMiseDispo" name="codeVilleMiseDispo" placeholder="code code ville mise a dispo"disabled="true">
+                        <?php
+                            $listeVille = obtenirLaCollectionDesVilles(); //fonction pour obtenir la liste des villes
+                            foreach ($listeVille as $ville):
+                                ?>
+                                <option value="<?php echo $ville["codeVille"]; ?>"><?php echo $ville["nomVille"]; ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                </div>
+
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-5">
+                    <input type="checkbox" name="_codeVilleRendre " id="_codeVilleRendre " data-cible="codeVilleRendre"  >
+                    <label for="codeVilleRendre ">inclure un port de réstitution </label>
+                    <select class="form-control" id="codeVilleRendre" name="codeVilleRendre" placeholder="code Ville Rendre" disabled="true">
+                            <?php
+                            $listeVille = obtenirLaCollectionDesVilles(); //fonction pour obtenir la liste des villes
+                            foreach ($listeVille as $ville):
+                                ?>
+                                <option value="<?php echo $ville["codeVille"]; ?>"><?php echo $ville["nomVille"]; ?></option>
+                            <?php endforeach; ?>
+                        </select>
+            </div>
+
+        </div>
+            
             <div class="row m-5">
                 <div class="col text-center">
                     <button class="btn btn-outline-secondary" type="submit"   id="button-addon 2 "> Rechercher</button>
@@ -105,3 +138,4 @@ include_once '_debut.inc.php';
 
 
 <?php include_once '_fin.inc.php'; ?>
+

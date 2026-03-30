@@ -1,5 +1,4 @@
 
-<div class="fixed-bottom m-0 p-0 pied">
     <div class="container">
         <footer  class="m-0 p-0 d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top rounded-1 bg-opacity-75">
             <div class="col-md-4 d-flex align-items-center ">
@@ -27,10 +26,14 @@
                     </a>
                 </li>
             </ul>
-
+            <br>
+            <div class="rgpd">
+            <h2> Information complémentaire</h2>
+            <p>Pour plus d'information liée au RGPD:</p><a href ="fpdf184/rgpd.pdf">cliquez ici</a> 
+            </div>
         </footer>
-    </div></div>
-</div><!-- FIN DU CONTENU CENTRAL-->
+    </div>
+<!-- FIN DU CONTENU CENTRAL-->
 
 </body>
 </html>

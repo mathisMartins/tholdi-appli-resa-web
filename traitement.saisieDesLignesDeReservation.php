@@ -23,6 +23,7 @@ $donneesDuFormulaire = filter_input_array(INPUT_POST, $filtreAppliqueAuFormulair
 if (!is_array($donneesDuFormulaire)) {
     throw new Exception("AUCUN FORMULAIRE VALIDE");
 } else if (!in_array(false, $donneesDuFormulaire, true)) {
+
     $codeTypeContainer = $donneesDuFormulaire["codeTypeContainer"];
     $quantite = $donneesDuFormulaire["quantite"];
     $_SESSION["ligneDeReservation"][$codeTypeContainer] = $quantite;

@@ -13,6 +13,21 @@
 
 
 //CONFIG contient les données de configuration de l'application
+//define('CONFIG', [
+//    "db" => [
+//        "db_engine" => "mysql",
+//        "db_host" => "service_mysql",
+//        "db_name" => "tholdi_reservation_appli_resa_web",
+//        "db_user" => "root",
+//        "db_password" => "Azerty1"
+//    ],
+//    "log" => [
+//        "exception_file_log" => PATH_APP . '/logs/exception.log',
+//        "error_file_log" => PATH_APP . '/logs/error.log',
+//        "current_file_log" => PATH_APP . '/logs/current.log',
+//    ]
+//]);
+
 define('CONFIG', [
     "db" => [
         "db_engine" => "mysql",

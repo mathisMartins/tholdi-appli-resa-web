@@ -37,18 +37,20 @@ $dateMinimumDeReservation  = mktime(0, 0, 0, date("m"),   date("d")+7,   date("Y
                     <div class="row mb-3">
                         <div class=" form-group col-md-4">
                             <label class="mb-1 fst-italic" for="inputEmail4">
+                                <p>
                                 Date de d&eacute;but de la r&eacute;servation
+                                </p>
                             </label>
-                            <input type="date" class="form-control" id="dateDebut" name="dateDebut"
+                            <input type="date" onchange="minDateFin()"  min ="<?php echo getCurrentDate() ?>" class="form-control" id="dateDebut" name="dateDebut" required 
                                    
-                                   placeholder="date de début de la réservation" >
+                                   placeholder="date de début de la réservation"  data-bs-toggle="tooltip" data-bs-placement="top" title="Saisir au format JJ/MM/AAAA " >
                         </div>
                         <div class="form-group col-md-4 offset-1">
                             <label class="mb-1 fst-italic" for="inputPassword4">
                                 date de fin de la r&eacute;servation
                             </label>
                             <input type="date" class="form-control" id="dateFin" name="dateFin" 
-                                   placeholder="date de fin de la réservation" >
+                                   placeholder="date de fin de la réservation" data-bs-toggle="tooltip" data-bs-placement="top" title="Saisir au format JJ/MM/AAAA " >
                         </div>
 
                         
@@ -85,14 +87,14 @@ $dateMinimumDeReservation  = mktime(0, 0, 0, date("m"),   date("d")+7,   date("Y
                         </label>
                         <div class="col-sm-2">
                             <input type="number" value="0" class="form-control" id="volumeEstime"  
-                                   name="volumeEstime" placeholder="Volume éstimé">
+                                   name="volumeEstime" placeholder="Volume éstimé" min="1">
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row mt-3 mb-3">
                 <div class="col-md-8">
-                    <button type="submit" class="btn-sm btn btn-primary w-25 float-end">Valider</button>
+                    <button type="submit" onchange=class="btn-sm btn btn-primary w-25 float-end">Valider</button>
                 </div>
             </div>
         </form>

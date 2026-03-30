@@ -67,14 +67,11 @@
   padding:8px;
 }
 
-.pied {
-    display: none;
-}
-
-.pied:hover + .pied{
-    display: inline;
+.rgpd{
+    text-align: left;
 }
 
 .beta {
     background-color: #e2e7d1 ;
 }
+

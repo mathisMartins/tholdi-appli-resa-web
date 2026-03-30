@@ -7,6 +7,7 @@ include_once '_debut.inc.php';
  * VERIFICATION DES DONNES DU FORMULAIRE
  */
 $regex_date = "/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/";
+$regex_ville = "/^[0-9]{1,3}$/";
 
 $filtreAppliqueAuFormulaire = array(
     'dateDebutReservation' => array('filter' => FILTER_VALIDATE_REGEXP,
@@ -15,6 +16,10 @@ $filtreAppliqueAuFormulaire = array(
         'options' => array("regexp" => $regex_date)),
     'dateReservation' => array('filter' => FILTER_VALIDATE_REGEXP,
         'options' => array("regexp" => $regex_date)),
+    'codeVilleMiseDispo' => array('filter' => FILTER_VALIDATE_REGEXP,
+        'options' => array("regexp" => $regex_ville)),
+    'codeVilleRendre' => array('filter' => FILTER_VALIDATE_REGEXP,
+        'options' => array("regexp" => $regex_ville)),
 );
 
 $donneesDuFormulaire = filter_input_array(INPUT_POST, $filtreAppliqueAuFormulaire);

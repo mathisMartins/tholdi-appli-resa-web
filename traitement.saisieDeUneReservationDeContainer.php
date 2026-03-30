@@ -32,7 +32,12 @@ $donneesDuFormulaire = filter_input_array(INPUT_POST, $filtreAppliqueAuFormulair
 if (!is_array($donneesDuFormulaire)) {
     throw new Exception("AUCUN FORMULAIRE VALIDE");
 } else if (!in_array(false, $donneesDuFormulaire,true)) {
+    if ($donneesDuFormulaire['dateDebut'] > $donneesDuFormulaire['dateFin'])
+    {
+        alert("Vous devez obligatoirement renseigner une date de début avant la date de fin");
+    }
     $_SESSION["donneesDuFormulaire"] = $donneesDuFormulaire;
+    
     header("location: saisieDesLignesDeReservation.php");
 } else {
     throw new Exception("lES DONNES NE SONT PAS TRANSMIS VIA LE FORMULAIRE DE LA PAGE RESERVATION DE CONTAINERS");

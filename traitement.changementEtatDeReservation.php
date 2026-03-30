@@ -6,7 +6,7 @@ include_once '_fonctions.inc.php';
 /**
  * VERIFICATION DES DONNES DU FORMULAIRE
  */
-$regex_action = "/^(annulation|generationDevis)$/";
+$regex_action = "/^(annulation|validation|generationDevis)$/";
 $regex_codeReservation = "/^[0-9]{1,2}$/";
 
 $filtreAppliqueAuFormulaire = array(
@@ -32,16 +32,16 @@ switch ($action) {
         changementEtatDeUneReservationDeUnUtilisateur($codeUtilisateur, $codeReservation, "Annulé");
         header("location: consultationDesReservations.php");
         break;
+    case "validation":
+        $codeUtilisateur = $_SESSION["utilisateur"]["codeUtilisateur"];
+        $codeReservation = $donneesDuFormulaire["codeReservation"];
+        changementEtatDeUneReservationDeUnUtilisateur($codeUtilisateur, $codeReservation, "Demande de réservation validée");
+        header("location: consultationDesReservations.php");
+        break;
 
     case "generationDevis":
         $_SESSION["codeReservation"] = $donneesDuFormulaire["codeReservation"];
-        echo "<script>
-            let a= document.createElement('a');
-            a.target= '_blank';
-            a.href= '/" . DIR_APP . "/devis.php';
-            a.click();
-            location.assign('/" . DIR_APP . "/consultationDesReservations.php'); 
-          </script>";
+        header("location: devis.php");
         
         break;
     
